@@ -10,7 +10,7 @@
 \usepackage{enumitem}
 \pagestyle{empty}
 \newcommand{\updatenote}[1][\today]{\par\vfill{\scriptsize \textit{Last updated on #1}}}
-\addbibresource{journal.bib} 
+\addbibresource{journal.bib}
 \addbibresource{conference.bib}
 % Bold the highlighted author
 \renewcommand*{\mkbibnamefamily}[1]{%
@@ -20,7 +20,7 @@
 
 \defbibfilter{papers}{
   type=article or
-  type=preprint  
+  type=preprint
 }
 
 
@@ -34,7 +34,7 @@
     \vspace{1ex}
     \normalsize
     \begin{tabular}{p{0.1\textwidth}p{8ex} p{0.4\textwidth}}
-        & Email:      &\href{mailto:kgk2@illinois.edu}{kgk2@illinois.edu}\\
+        & Email:      &\href{mailto:kaushikcfd@gmail.com}{kaushikcfd@gmail.com}\\
         & Web:        & \texttt{\small \url{https://kaushikcfd.github.io}} \\
     \end{tabular}
 \end{center}
@@ -68,7 +68,7 @@ Aug '13 -- May '17   & Bachelor of Technology in Mechanical Engineering \\
 \begin{tabular}{p{0.25\textwidth} p{0.69\textwidth}}
 Aug '23 -- \textit{Present} & Senior Engineer\\
                             &  \textit{\small Qualcomm Technologies Inc., San Diego, CA.}\\
-                            & Researching programming abstractions for high-throughput machine learning inference on Neural Processing Units.\vspace{1ex} \\
+                            & Developing programming abstractions for high-throughput machine learning inference on Neural Processing Units.\vspace{1ex} \\
 Aug '20 -- July '23 &       Research Assistant\\
                             &   \textit{\small National Center for
                             Supercomputing Applications, UIUC}\vspace{1ex}\\
@@ -86,6 +86,22 @@ May '16 -- July '16         &   Software Engineering Intern\\
 
 % }}}
 
+% {{{ Professional Service
+
+\section*{\Large\textsc{Professional Service}}
+\vspace{-4ex}
+\rule{\textwidth}{0.1ex}
+\vspace{1ex}\\
+\begin{tabular}{p{0.25\textwidth} p{0.67\textwidth}}
+  2026    &   Program Committee Member, IMPACT'27:
+    International Workshop on Polyhedral Compilation Techniques\vspace{1ex}\\
+  2026    &   Program Committee Member, MLAC Workshop at PACT'26\vspace{1ex}\\
+  2026    &   Artifact Evaluation Committee Member, PACT'26: International
+    Conference on Parallel Architectures and Compilation Techniques \\
+\end{tabular}
+
+% }}}
+
 % {{{ Publications and conferences
 
 
@@ -95,6 +111,66 @@ May '16 -- July '16         &   Software Engineering Intern\\
 
 % }}}
 \pagebreak
+
+
+% {{{ Key Software Contributions
+
+\section*{\Large\textsc{Key Software Contributions}}
+
+\vspace{-4ex}
+\rule{\textwidth}{0.1ex}
+{\scriptsize P = Primary (Maintainer) | S = Significant contributions}
+\vspace{1ex}\\
+\begin{tabular}{p{0.18\textwidth} p{0.74\textwidth}}
+  \textbf{Ripple}$^S$ &
+    A SPMD programming model to target SIMD machines. Implemented as an LLVM
+    pass that expands scalar operation to \texttt{llvm.vector} operations.
+    Source:
+    \url{https://github.com/qualcomm/ripple/}.\vspace{1ex} \\
+
+  \textbf{Loopy}$^S$ &
+    An intermediate representation and transformation toolkit for programs with
+    single exit-point loops for targets with SPMD execution models.
+    Documentation: \url{https://documen.tician.de/loopy/}.\vspace{1ex}\\
+
+  \textbf{Pytato}$^P$ &
+    An intermediate representation for $n$-d array operations that supports the
+    pure subset of Numpy operations. The IR can be targeted to Loopy IR,
+    XLA, etc. Documentation:
+    \url{https://documen.tician.de/pytato/}.\vspace{1ex}\\
+
+  \textbf{feinsum}$^P$ &
+    Toolkit for managing databases of code-transformations on Batched Einstein
+    Summations. Documentation:
+    \url{https://feinsum.rtfd.io/}.\vspace{1ex}\\
+
+  \textbf{Arraycontext}$^P$ &
+    Provides a subset of Numpy operations that are avaialable to both lazy and
+    eager modes of execution. At runtime, these operations can be retargeted to
+    array implementations, such as JAX, CuPy, Pytato, etc.  Documentation:
+    \url{https://documen.tician.de/arraycontext/}.\vspace{1ex}\\
+
+  \textbf{symoxide}$^P$ &
+  A computer algebra system written purely in Rust. Achieves $\sim$5
+  speedup over state-of-the-art implementations in Python for expression
+  traversals of production Scientific Computing workloads.  Documentation:
+  \url{https://docs.rs/symoxide}.\vspace{1ex}\\
+
+  \textbf{ISL-Rs}$^P$ &
+  Idiomatic Rust bindings for Integer Set Library to access polyhedral analysis
+  primitives. Documentation: \url{https://docs.rs/isl-rs}.\vspace{1ex}\\
+
+  \textbf{pybliss}$^P$ &
+  Idiomatic Python bindings for the graph isomorphism toolkit, \textsc{Bliss}.
+  Documentation: \url{https://pybliss.rtfd.io}.\vspace{1ex}\\
+
+  \textbf{Miscellaneous} &
+    Patches submitted to \textsc{LLVM} (Hexagon backend), \textsc{PETSc},
+    \textsc{PyCUDA}, \textsc{Firedrake}, etc.\\
+\end{tabular}
+
+% }}}
+
 
 % {{{ Awards and Achievements
 
@@ -113,120 +189,10 @@ May '16 -- July '16         &   Software Engineering Intern\\
     Engineering (Spokane, WA) \vspace{1ex}\\
   2016    &   Undergraduate Research Award (URA01) by Indian Institute of
     Technology, Bombay \vspace{1ex}\\
-  2013    &   \textit{Kishore Vaigyanik Protsahan Yojana} Fellowship
-    Award\vspace{1ex} \\
-  2013    &   Certificate of Merit for being among the State Top 1\% in National
-    Standard examination in Physics and Chemistry \\
-\end{tabular} 
-
-% }}}
-
-% {{{ Research
-
-\section*{\Large\textsc{Research}}
-
-\vspace{-4ex}
-\rule{\textwidth}{0.1ex}
-\begin{description}
-  \item[Optimizing Einstein-Summation Subprograms] Einstein-summations provide a
-    simple notation to express a wide-range of Linear-Algebra primitives.
-    Achieving roofline FLOP-throughput for these operations still remains
-    challenging. We employ a combination of techniques from auto-tuning to
-    pattern-matching to generate efficient OpenCL code for computational
-    kernels containing expressions that have einsum-like memory access
-    patterns.
-
-  \item[Array Programming Languages and Intermediate Representations] Array
-    Programming Languages have been an important vehicle for driving scientific
-    applications from as early as the 1960s. Besides providing a close-to-math
-    expressibility, their intermediate representations are closer to SIMD
-    architectures making it easier to engineer optimizing compilers targeting such
-    hardwares.  \textsc{Pytato} provides one such IR that lowers $n-d$ array
-    programs to computation graphs comprising of \textit{pure}-Array Ops that can
-    be targeted to OpenCL / CUDA / JAX.
-
-  \item[Near-Roofline Discontinuous Galerkin Action Operators] Discontinuous Galerkin operator
-    applications comprise of many fine-grained array operations that can push
-    them into the memory-bound regime. With kernel and loop fusion we can bump
-    up the workload's Arithmetic Intensity, however, performing fusion might
-    also negatively affect the kernel's performance by inhibiting device's
-    latency hiding abilities by further introducing dependency edges and
-    increasing the working set size of the inner loops. In the
-    \textsc{MIRGE-Com} framework we address such trade-offs for GPU systems.
-
-  \item[Finite Element Assembly on GPUs] Evaluation of Finite Element operators
-    result in a diverse set of computational kernels making it a difficult problem
-    to find one optimization strategy that achieves near-peak performance for all
-    the kernels on GPUs.  We solve this problem by using high level code
-    generation tools that select the optimization strategy based on the loop
-    structure of the kernel.
-\end{description}
-
-% }}}
-
-% {{{ Key Software Contributions
-
-\section*{\Large\textsc{Key Software Contributions}}
-
-\vspace{-4ex}
-\rule{\textwidth}{0.1ex}
-{\scriptsize P = Primary (Maintainer) | S = Significant contributions}
-\vspace{1ex}\\
-\begin{tabular}{p{0.18\textwidth} p{0.74\textwidth}}
-  \textbf{Loopy}$^S$ &
-    An intermediate representation and transformation toolkit for programs with
-    single exit-point loops for targets with SPMD execution models. My work
-    introduced the callables abstraction within the IR that eventually enabled
-    it to interact with the computer algebra systems in projects like Firedrake,
-    MIRGE-Com. Documentation: \url{https://documen.tician.de/loopy/}\vspace{1ex}\\
-
-  \textbf{Pytato}$^P$ &
-    An intermediate representation for $n$-d array operations that supports the
-    pure subset of Numpy operations. The IR can be targeted to Loopy IR,
-    XLA/JAX, etc. Pytato has been used to deploy a production Discontinuous
-    Galerkin solver which is capable of delivering roofline performance while a
-    computational scientist writes Numpy-like code. Documentation:
-    \url{https://documen.tician.de/pytato/}\vspace{1ex}\\
-
-  \textbf{feinsum}$^P$ &
-    Toolkit for managing databases of code-transformations on Batched Einstein
-    Summations. Unlike typical computational primitive libraries that ship
-    optimized computational kernel in source or binary form, feinsum records
-    code- transformations from a trivial schedule, resulting in relative savings
-    from not having to flush the operands to the DRAM. Documentation:
-    \url{https://feinsum.readthedocs.io/}\vspace{1ex}\\
-
-  \textbf{Arraycontext}$^P$ &
-    Provides a subset of Numpy operations that are avaialable to both lazy and
-    eager modes of execution. At runtime, these operations can be retargeted to
-    array implementations, such as Pytato, JAX, PyOpenCL, etc.  Documentation:
-    \url{https://documen.tician.de/arraycontext/}.\vspace{1ex}\\
-
-  \textbf{symoxide}$^P$ &
-  A computer algebra system written purely in Rust. Demonstrated $\sim$5
-  speedup w.r.t. state-of-the-art implementations in Python for expression
-  traversals of production Scientific Computing workloads.  Documentation:
-  \url{https://docs.rs/symoxide}
-    \vspace{1ex}\\
-
-  \textbf{ISL-Rs}$^P$ &
-  Rust bindings for Integer Set Library to access polyhedral analysis
-  primitives, where the implementation is responsible for automatic cleanup of
-  objects as per Rust semantics. Documentation: \url{https://docs.rs/isl-rs}.
-  \vspace{1ex}\\
-
-  \textbf{pybliss}$^P$ &
-  Idiomatic Python bindings for the graph isomorphism toolkit, \textsc{Bliss}.
-  Documentation: \url{https://pybliss.readthedocs.io}.
-  \vspace{1ex}\\
-
-  \textbf{Miscellaneous} &
-    Minor improvements to \textsc{PETSc}, \textsc{PyCUDA}, \textsc{Firedrake}, etc.\\
 \end{tabular}
 
 % }}}
 
-\updatenote{}
 
 \end{document}
 
